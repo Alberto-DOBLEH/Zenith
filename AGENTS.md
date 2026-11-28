@@ -47,6 +47,16 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-11-28 — Préstamos, vista mensual del Calendario y normalización visual del frontend
+- **Préstamos (Finanzas)**: migración `20261025010000_prestamos.sql`, módulo backend `/api/prestamos` (listar/detalle/crear/abonar/historial) y frontend con pestañas, tarjetas, modales y filtros. `ME_PRESTAN` genera ENTRADA y `PRESTO` GASTO; los abonos generan el movimiento inverso y liquidan al saldo 0. Un 404 del endpoint se trata como "sin préstamos" (sin banner). Ojo: Render seguía sirviendo código anterior (`Cannot POST /api/prestamos`) hasta un Manual Deploy.
+- **Calendario**: actividades con **múltiples avisos** (migración `20261025000000_actividades_multiples_avisos.sql`), dedup de correos, vista mensual con marcadores y modal de día con cuadrícula horaria.
+- **Fix funcional**: la vista mensual había dejado fuera del HTML los 5 modales de crear/editar/detalle/eliminar eventos y actividades; se restauraron desde `523297f^` y se añadió un test que renderiza `.overlay form`. `ng test`: **82/82**.
+- **Base de diseño compartida** (`styles.css` + `index.html`): se carga Plus Jakarta Sans, `lang="es"`, `box-sizing`, foco visible, tokens (`--radio`, `--ancho-contenido: 1360px`, `--modal-sm/md/lg/xl`, `--exito/error/advertencia/info`), botones con padding unificado, `.encabezado`/`.seccion-titulo`/`.estado-vacio`/`.vacio`/`.subtitulo-modal`, `.boton-crear` y tarjetas `.stat*` centralizadas (antes duplicadas en Dashboard/Finanzas/Estadísticas), `prefers-reduced-motion`.
+- **Layout**: `.contenido-principal` centra el contenido con `max-width` y usa `100dvh`; la 404 también usa `100dvh`.
+- **Auth**: se eliminaron los `<body>` anidados de los templates, los anchos fijos pasaron a `min(…, 100%)` y el botón de "Verificar correo" dejó de redeclarar `.boton-principal` (ahora usa el global).
+- **Limpieza**: se quitaron duplicados de `.encabezado h1` en 7 pantallas, `.estado-inicial`, `.texto-error/.texto-exito` globales, el doble `.celda-cabecera` y el `!important` de `.titulo-actividades`; series de Entrenamiento con `flex-wrap` en ≤640 px; logs de debug de préstamos retirados.
+- **Verificado**: `npx ng test --watch=false` **82/82** y `npx ng build` OK (solo warnings de presupuesto CSS ya conocidos en gimnasio/rutinas/finanzas). Commit final de la revisión: `9f96c5b`, todo pusheado a `main`.
+
 ### 2026-10-04 — Actividades en el Calendario + correos automáticos y fix de zona horaria de avisos
 - **Migración** `supabase/migrations/20261004000000_actividades_correos_tz.sql` (aplicada al remoto con `npx supabase db push`):
   - `actividades`: tareas con `fecha_limite date` (todo el día), título ≤100, descripción ≤500, enum `PENDIENTE`/`COMPLETADA`, FK usuario CASCADE, índice `(usuario, fecha_limite)` y RLS sin policies + GRANTs (mismo patrón).
