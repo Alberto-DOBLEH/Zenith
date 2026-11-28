@@ -47,6 +47,13 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-11-28 (2) — Rediseño visual de Zenith (identidad "amanecer")
+- **Dirección**: se dejó el azul índigo anterior por una identidad propia: fondo noche azulado (`#0B0F1A`), superficie `#121826`, un único acento cálido coral/amanecer (`#FF8A5B` → `#FF6B3D`) para acciones/progreso y menta (`#5EEAD4`) como secundario. Ámbar/rosa/violeta quedan como datos, no como tema.
+- **Tipografía**: `Sora` para títulos y números (tabulares), `Plus Jakarta Sans` para UI; ambas cargadas desde Google Fonts en `index.html`.
+- **Aplicado en**: `styles.css` reescrito (tokens, botones con gradiente y sombra cálida, inputs con halo, tarjetas con brillo sutil, modales elevados con blur, estados de error/éxito, mensajes), `sidebar.css` (barra de 244 px, línea de horizonte, item activo con barra coral y halo), `header.css` (header translúcido con blur, avatar con anillo coral), `layout-principal.css` (más aire) y `dashboard.css` (saludo grande con punto de acento).
+- **Colores quemados**: se sustituyeron los antiguos `#6366F1/#10B981/#EF4444/#F59E0B/#06B6D4/#EC4899` en CSS y TS (incl. `COLORES_EVENTO` y gráficas Chart.js) por la nueva paleta.
+- **Verificado**: `ng test` **82/82**, `ng build` OK (solo warnings de presupuesto CSS), y revisión con Chrome headless + CDP a 1440 px y 360 px en `/autenticacion` y `/dashboard`: sin overflow horizontal, fuentes y gradientes aplicados, `h1` 40 px en escritorio / 30 px en móvil. Commit `23dfcda`.
+
 ### 2026-11-28 — Préstamos, vista mensual del Calendario y normalización visual del frontend
 - **Préstamos (Finanzas)**: migración `20261025010000_prestamos.sql`, módulo backend `/api/prestamos` (listar/detalle/crear/abonar/historial) y frontend con pestañas, tarjetas, modales y filtros. `ME_PRESTAN` genera ENTRADA y `PRESTO` GASTO; los abonos generan el movimiento inverso y liquidan al saldo 0. Un 404 del endpoint se trata como "sin préstamos" (sin banner). Ojo: Render seguía sirviendo código anterior (`Cannot POST /api/prestamos`) hasta un Manual Deploy.
 - **Calendario**: actividades con **múltiples avisos** (migración `20261025000000_actividades_multiples_avisos.sql`), dedup de correos, vista mensual con marcadores y modal de día con cuadrícula horaria.
