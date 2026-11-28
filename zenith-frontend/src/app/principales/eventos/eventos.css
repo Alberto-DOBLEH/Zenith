@@ -366,9 +366,9 @@ textarea.inputs-texto {
 }
 
 .chip-actividad.vencida {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: #EF4444;
-    color: #EF4444;
+    background: rgba(251, 113, 133, 0.15);
+    border-color: #FB7185;
+    color: #FB7185;
 }
 
 .chip-actividad.completada {
@@ -409,7 +409,7 @@ textarea.inputs-texto {
 }
 
 .fila-actividad.vencida .casilla-actividad {
-    color: #EF4444;
+    color: #FB7185;
 }
 
 .texto-actividad {
@@ -423,7 +423,7 @@ textarea.inputs-texto {
 }
 
 .fila-actividad.vencida .evento-titulo {
-    color: #EF4444;
+    color: #FB7185;
 }
 
 .fila-actividad.completada .evento-titulo {
@@ -432,7 +432,7 @@ textarea.inputs-texto {
 }
 
 .etiqueta-vencida {
-    color: #EF4444;
+    color: #FB7185;
     font-weight: 600;
 }
 
@@ -511,7 +511,7 @@ textarea.inputs-texto {
 }
 
 .marcador-evento {
-    background: #6366f1;
+    background: #FF8A5B;
 }
 
 /* Panel lateral repartición equitativa */
@@ -585,7 +585,7 @@ textarea.inputs-texto {
 }
 
 .fila-actividad-dia.vencida .evento-titulo {
-    color: #EF4444;
+    color: #FB7185;
 }
 
 .contenedor-calendario-modal {

@@ -244,12 +244,12 @@ export class Estadisticas implements OnInit, OnDestroy {
         datasets: [{
           label: '% cumplimiento',
           data: datos.valores,
-          borderColor: '#6366F1',
-          backgroundColor: 'rgba(99,102,241,0.15)',
+          borderColor: '#FF8A5B',
+          backgroundColor: 'rgba(255, 138, 91, 0.15)',
           fill: true,
           tension: 0.3,
           pointRadius: 4,
-          pointBackgroundColor: '#6366F1'
+          pointBackgroundColor: '#FF8A5B'
         }]
       },
       options: {
@@ -259,11 +259,11 @@ export class Estadisticas implements OnInit, OnDestroy {
           y: {
             min: 0,
             max: 100,
-            ticks: { color: '#717182', callback: (valor) => valor + '%' },
+            ticks: { color: '#8D98AC', callback: (valor) => valor + '%' },
             grid: { color: 'rgba(255,255,255,0.06)' }
           },
           x: {
-            ticks: { color: '#717182' },
+            ticks: { color: '#8D98AC' },
             grid: { display: false }
           }
         },
@@ -282,7 +282,7 @@ export class Estadisticas implements OnInit, OnDestroy {
         labels: ['Completados', 'No completados'],
         datasets: [{
           data: [Number(datos.completados), Number(datos.no_completados)],
-          backgroundColor: ['#10B981', '#EF4444'],
+          backgroundColor: ['#34D399', '#FB7185'],
           borderWidth: 0
         }]
       },
@@ -293,7 +293,7 @@ export class Estadisticas implements OnInit, OnDestroy {
         plugins: {
           legend: {
             position: 'bottom',
-            labels: { color: '#717182', boxWidth: 12 }
+            labels: { color: '#8D98AC', boxWidth: 12 }
           }
         }
       }

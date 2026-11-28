@@ -171,7 +171,7 @@
     width: 2.3rem;
     height: 2.3rem;
     border-radius: 0.6rem;
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
     font-size: 1.1rem;
     flex-shrink: 0;
@@ -269,8 +269,8 @@
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
-    background-color: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    background-color: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
     border-radius: 0.6rem;
     padding: 0.75rem 0.9rem;
 }
@@ -279,9 +279,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background-color: rgba(245, 158, 11, 0.15);
+    background-color: rgba(251, 191, 36, 0.15);
     border-radius: 999px;
-    color: #F59E0B;
+    color: #FBBF24;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -293,7 +293,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background-color: #F59E0B;
+    background-color: #FBBF24;
     animation: parpadeo 1.4s ease-in-out infinite;
 }
 
@@ -335,7 +335,7 @@
     width: 1.6rem;
     height: 1.6rem;
     border-radius: 0.5rem;
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
     font-size: 0.75rem;
     font-weight: 700;
@@ -365,10 +365,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background-color: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background-color: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
     border-radius: 999px;
-    color: #10B981;
+    color: #34D399;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.65rem;
@@ -474,7 +474,7 @@
 }
 
 .serie-nueva .boton-agregar-serie {
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
 }
 

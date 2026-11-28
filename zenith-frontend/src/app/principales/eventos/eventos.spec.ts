@@ -30,7 +30,7 @@ describe('Eventos (Calendario + Actividades)', () => {
     descripcion: null,
     fecha_inicio: '2026-10-10T16:00:00.000Z',
     fecha_fin: '2026-10-10T17:00:00.000Z',
-    color: '#6366F1',
+    color: '#FF8A5B',
     avisos: ['2026-10-10T15:45:00.000Z']
   };
 

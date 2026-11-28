@@ -8,7 +8,7 @@ import { ActividadesService, Actividad, ActividadPayload } from '../../core/serv
 const HORA_INICIO = 0;
 const HORA_FIN = 24;
 
-export const COLORES_EVENTO = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#EC4899', '#06B6D4', '#8B5CF6'];
+export const COLORES_EVENTO = ['#FF8A5B', '#34D399', '#FBBF24', '#FB7185', '#B39BFF', '#7DD3FC', '#C4B5FD'];
 
 interface Bloque {
     top: number;

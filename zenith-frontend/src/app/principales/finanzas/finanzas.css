@@ -164,25 +164,25 @@
     width: 2.3rem;
     height: 2.3rem;
     border-radius: 0.6rem;
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
     font-size: 1.1rem;
     flex-shrink: 0;
 }
 
 .elemento-icono.entrada {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
+    background-color: rgba(52, 211, 153, 0.15);
+    color: #34D399;
 }
 
 .elemento-icono.gasto {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #EF4444;
+    background-color: rgba(251, 113, 133, 0.15);
+    color: #FB7185;
 }
 
 .elemento-icono.transferencia {
-    background-color: rgba(245, 158, 11, 0.15);
-    color: #F59E0B;
+    background-color: rgba(251, 191, 36, 0.15);
+    color: #FBBF24;
 }
 
 .elemento-datos {
@@ -218,11 +218,11 @@
 }
 
 .elemento-valor.entrada {
-    color: #10B981;
+    color: #34D399;
 }
 
 .elemento-valor.gasto {
-    color: #EF4444;
+    color: #FB7185;
 }
 
 .elemento-valor.transferencia {
@@ -270,9 +270,9 @@
 }
 
 .chip small {
-    background-color: rgba(239, 68, 68, 0.15);
+    background-color: rgba(251, 113, 133, 0.15);
     border-radius: 999px;
-    color: #EF4444;
+    color: #FB7185;
     font-size: 0.68rem;
     font-weight: 700;
     padding: 0.1rem 0.5rem;
@@ -280,8 +280,8 @@
 }
 
 .chip.entrada small {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
+    background-color: rgba(52, 211, 153, 0.15);
+    color: #34D399;
 }
 
 .campo {
@@ -411,14 +411,14 @@
     align-self: flex-start;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
-    background: rgba(245, 158, 11, 0.12);
-    color: #f59e0b;
+    background: rgba(251, 191, 36, 0.12);
+    color: #FBBF24;
     font-size: 0.8rem;
 }
 
 .badge-estado.liquidado {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    background: rgba(52, 211, 153, 0.12);
+    color: #34D399;
 }
 
 .prestamo-montos {
@@ -441,7 +441,7 @@
 }
 
 .monto-valor.pendiente {
-    color: #f59e0b;
+    color: #FBBF24;
 }
 
 .prestamo-acciones {

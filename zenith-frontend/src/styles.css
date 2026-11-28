@@ -1,54 +1,62 @@
-/* You can add global styles to this file, and also import other style files */
+/* Zenith — base visual compartida. */
 
 :root {
-    --background: #0B0C1A;
-    --foreground: #E8E9F3;
-    --card: #131425;
-    --card-foreground: #E8E9F3;
-    --popover: #131425;
-    --popover-foreground: #E8E9F3;
-    --primary: #6366F1;
-    --primary-foreground: #ffffff;
-    --secondary: #1A1B2E;
-    --secondary-foreground: #E8E9F3;
-    --muted: #1A1B2E;
-    --muted-foreground: #717182;
-    --accent: #1E1F35;
-    --accent-foreground: #A5B4FC;
-    --destructive: #EF4444;
-    --destructive-foreground: #ffffff;
-    --exito: #10B981;
-    --error: #EF4444;
-    --advertencia: #F59E0B;
-    --info: #06B6D4;
-    --border: rgba(255, 255, 255, 0.06);
+    /* Superficies: noche con profundidad azulada, no negro plano. */
+    --background: #0B0F1A;
+    --foreground: #F2F5FB;
+    --card: #121826;
+    --card-foreground: #F2F5FB;
+    --popover: #171E2E;
+    --popover-foreground: #F2F5FB;
+
+    /* Amanecer: un solo acento cálido para acción y progreso. */
+    --primary: #FF8A5B;
+    --primary-strong: #FF6B3D;
+    --primary-foreground: #241309;
+    --secondary: #1A2233;
+    --secondary-foreground: #F2F5FB;
+    --muted: #182031;
+    --muted-foreground: #8D98AC;
+    --accent: #5EEAD4;
+    --accent-foreground: #08312D;
+    --destructive: #FB7185;
+    --destructive-foreground: #241009;
+
+    --exito: #34D399;
+    --error: #FB7185;
+    --advertencia: #FBBF24;
+    --info: #7DD3FC;
+
+    --border: rgba(148, 163, 184, 0.14);
     --input: transparent;
-    --input-background: #1A1B2E;
-    --switch-background: #3A3B52;
-    --font-weight-medium: 500;
-    --font-weight-normal: 400;
-    --ring: #6366F1;
-    --chart-1: #6366F1;
-    --chart-2: #10B981;
-    --chart-3: #F59E0B;
-    --chart-4: #EC4899;
-    --chart-5: #06B6D4;
-    --sidebar: #0F1020;
-    --sidebar-foreground: #E8E9F3;
-    --sidebar-primary: #6366F1;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #1E1F35;
-    --sidebar-accent-foreground: #A5B4FC;
-    --sidebar-border: rgba(255, 255, 255, 0.06);
-    --sidebar-ring: #6366F1;
-    --header-height: 3.5rem;
-    --radio: 0.75rem;
-    --radio-sm: 0.5rem;
-    --ancho-contenido: 1360px;
+    --input-background: #0E1422;
+    --switch-background: #2C3548;
+    --ring: var(--primary);
+
+    --chart-1: #FF8A5B;
+    --chart-2: #5EEAD4;
+    --chart-3: #FBBF24;
+    --chart-4: #B39BFF;
+    --chart-5: #7DD3FC;
+
+    --sidebar: #0D1321;
+    --sidebar-foreground: #F2F5FB;
+    --sidebar-primary: #FF8A5B;
+    --sidebar-primary-foreground: #241309;
+    --sidebar-accent: #182031;
+    --sidebar-accent-foreground: #C4CDDC;
+    --sidebar-border: rgba(148, 163, 184, 0.14);
+    --sidebar-ring: #FF8A5B;
+
+    --header-height: 3.75rem;
+    --radio: 1rem;
+    --radio-sm: 0.625rem;
+    --ancho-contenido: 1280px;
     --modal-sm: 28rem;
     --modal-md: 34rem;
     --modal-lg: 40rem;
     --modal-xl: 980px;
+    --sombra-modal: 0 24px 70px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -59,9 +67,16 @@
 
 body {
     background-color: var(--background);
+    background-image: radial-gradient(1100px 520px at 82% -12%, rgba(255, 138, 91, 0.07), transparent 62%);
+    background-attachment: fixed;
     color: var(--foreground);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+}
+
+:is(h1, h2, h3) {
+    font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
 }
 
 :where(a, button, input, select, textarea):focus-visible {
@@ -69,6 +84,7 @@ body {
     outline-offset: 2px;
 }
 
+/* Acciones -------------------------------------------------------------- */
 .boton-principal,
 .boton-secundario,
 .boton-peligro {
@@ -79,40 +95,50 @@ body {
     padding: 0.6rem 1.1rem;
     font-size: 0.9rem;
     font-family: inherit;
+    font-weight: 600;
     text-decoration: none;
     border-radius: var(--radio-sm);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .boton-principal {
-    background-color: var(--primary);
-    color: #fff;
+    background-image: linear-gradient(135deg, #FF9C70, var(--primary-strong));
+    color: var(--primary-foreground);
     border: none;
+    box-shadow: 0 8px 22px rgba(255, 107, 61, 0.18);
+}
+
+.boton-principal:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(255, 107, 61, 0.28);
 }
 
 .boton-secundario {
-    background-color: var(--muted);
+    background-color: rgba(255, 255, 255, 0.045);
     color: var(--foreground);
     border: 1px solid var(--border);
 }
 
-.boton-peligro {
-    background-color: var(--destructive);
-    color: #fff;
-    border: none;
+.boton-secundario:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.085);
+    border-color: rgba(148, 163, 184, 0.32);
 }
 
-.boton-principal:hover,
-.boton-secundario:hover,
-.boton-peligro:hover {
-    opacity: 0.9;
+.boton-peligro {
+    background-color: rgba(251, 113, 133, 0.12);
+    color: var(--error);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+}
+
+.boton-peligro:hover:not(:disabled) {
+    background-color: rgba(251, 113, 133, 0.2);
 }
 
 .boton-principal:disabled,
 .boton-secundario:disabled,
 .boton-peligro:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
@@ -130,32 +156,93 @@ body {
 }
 
 .boton-icono.peligro:hover {
-    color: var(--destructive);
+    color: var(--error);
 }
 
+/* Formularios ------------------------------------------------------------ */
 .inputs-texto {
     background-color: var(--input-background);
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    cursor: text;
-    transition: all 0.3s ease;
+    border-radius: var(--radio-sm);
     color: var(--foreground);
-    outline: none;
+    cursor: text;
     font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inputs-texto:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 138, 91, 0.12);
 }
 
 select.inputs-texto {
     cursor: pointer;
 }
 
+/* Superficies ------------------------------------------------------------ */
 .tarjeta {
     background-color: var(--card);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 55%);
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radio);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(4, 7, 14, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 1rem;
+}
+
+.modal {
+    background-color: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    width: 100%;
+    max-width: var(--modal-sm);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-modal);
+}
+
+.modal-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-cabecera h2 {
+    color: var(--foreground);
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.modal-cuerpo {
+    padding: 1.25rem;
+}
+
+.modal-pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.modal-pie .boton-principal,
+.modal-pie .boton-secundario,
+.modal-pie .boton-peligro {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
 }
 
 /* Tarjetas de resumen compartidas por Dashboard, Finanzas y Estadísticas. */
@@ -184,38 +271,37 @@ select.inputs-texto {
     justify-content: center;
     width: 2.8rem;
     height: 2.8rem;
-    border-radius: var(--radio);
+    border-radius: var(--radio-sm);
     font-size: 1.3rem;
     flex-shrink: 0;
 }
 
-.stat-icono.racha {
-    background-color: rgba(245, 158, 11, 0.15);
-    color: var(--advertencia);
-}
-
+.stat-icono.racha,
 .stat-icono.saldo,
 .stat-icono.maxima {
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.14);
     color: var(--primary);
 }
 
 .stat-icono.entradas,
 .stat-icono.ingresos,
 .stat-icono.cumplimiento {
-    background-color: rgba(16, 185, 129, 0.15);
+    background-color: rgba(52, 211, 153, 0.14);
     color: var(--exito);
 }
 
 .stat-icono.gastos {
-    background-color: rgba(239, 68, 68, 0.15);
+    background-color: rgba(251, 113, 133, 0.14);
     color: var(--error);
 }
 
 .stat-valor {
     color: var(--foreground);
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -233,99 +319,6 @@ select.inputs-texto {
     margin: 0;
 }
 
-.overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 1rem;
-}
-
-.modal {
-    background-color: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    width: 100%;
-    max-width: var(--modal-sm);
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.modal-cabecera h2 {
-    color: var(--foreground);
-    font-size: 1.1rem;
-    margin: 0;
-}
-
-.modal-cuerpo {
-    padding: 1.25rem;
-}
-
-.modal-pie {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem;
-    border-top: 1px solid var(--border);
-}
-
-.modal-pie .boton-principal,
-.modal-pie .boton-secundario,
-.modal-pie .boton-peligro {
-    flex: 1;
-    padding: 0.7rem 1rem;
-    font-size: 0.95rem;
-}
-
-.girando {
-    display: inline-block;
-    animation: girar 1s linear infinite;
-}
-
-@keyframes girar {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.mensaje-error {
-    background-color: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #FCA5A5;
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.mensaje-exito {
-    background-color: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #6EE7B7;
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
 /* Estructura compartida de cabeceras y estados. */
 .encabezado {
     display: flex;
@@ -337,9 +330,9 @@ select.inputs-texto {
 
 .encabezado h1,
 .titulo-pantalla {
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--foreground);
     margin: 0 0 0.25rem 0;
 }
@@ -354,7 +347,7 @@ select.inputs-texto {
 
 .seccion-titulo h2 {
     color: var(--foreground);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     margin: 0;
 }
 
@@ -392,7 +385,6 @@ select.inputs-texto {
     margin: 0.15rem 0 0 0;
 }
 
-/* Acción principal compartida por todas las pantallas. */
 .boton-crear {
     display: inline-flex;
     align-items: center;
@@ -401,6 +393,42 @@ select.inputs-texto {
     padding: 0.6rem 1.1rem;
     text-decoration: none;
     white-space: nowrap;
+}
+
+/* Mensajes --------------------------------------------------------------- */
+.girando {
+    display: inline-block;
+    color: var(--primary);
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.mensaje-error {
+    background-color: rgba(251, 113, 133, 0.1);
+    border: 1px solid rgba(251, 113, 133, 0.32);
+    color: var(--error);
+    border-radius: var(--radio-sm);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mensaje-exito {
+    background-color: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    color: var(--exito);
+    border-radius: var(--radio-sm);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -103,11 +103,11 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.9rem 1rem;
-    border-right: 4px solid #10B981;
+    border-right: 4px solid #34D399;
 }
 
 .fila-habito.malo {
-    border-right-color: #EF4444;
+    border-right-color: #FB7185;
 }
 
 .fila-principal {
@@ -165,8 +165,8 @@
     align-items: center;
     gap: 0.3rem;
     color: var(--primary);
-    background-color: rgba(99, 102, 241, 0.15);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+    background-color: rgba(255, 138, 91, 0.15);
+    border: 1px solid rgba(255, 138, 91, 0.35);
     font-size: 0.72rem;
     font-weight: 600;
     padding: 0.12rem 0.5rem;

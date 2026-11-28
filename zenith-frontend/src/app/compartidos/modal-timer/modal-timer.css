@@ -28,7 +28,7 @@
 .circulo-tiempo.descanso {
     background:
         radial-gradient(closest-side, var(--card) 79%, transparent 80% 100%),
-        conic-gradient(#10B981 var(--progreso), var(--switch-background) 0);
+        conic-gradient(#34D399 var(--progreso), var(--switch-background) 0);
 }
 
 .fase {
@@ -40,7 +40,7 @@
 }
 
 .fase.descanso {
-    color: #10B981;
+    color: #34D399;
 }
 
 .tiempo {

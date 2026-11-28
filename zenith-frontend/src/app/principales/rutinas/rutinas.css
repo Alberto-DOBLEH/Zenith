@@ -163,15 +163,15 @@
     width: 2.3rem;
     height: 2.3rem;
     border-radius: 0.6rem;
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
     font-size: 1.1rem;
     flex-shrink: 0;
 }
 
 .elemento-icono.activo {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
+    background-color: rgba(52, 211, 153, 0.15);
+    color: #34D399;
 }
 
 .elemento-datos {
@@ -200,9 +200,9 @@
 }
 
 .badge-activo {
-    background-color: rgba(16, 185, 129, 0.15);
+    background-color: rgba(52, 211, 153, 0.15);
     border-radius: 999px;
-    color: #10B981;
+    color: #34D399;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -287,7 +287,7 @@
 }
 
 .sesion-dia {
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     border-radius: 0.45rem;
     color: var(--primary);
     font-size: 0.72rem;
@@ -356,7 +356,7 @@
 }
 
 .boton-peligro-ligero {
-    color: #EF4444;
+    color: #FB7185;
 }
 
 /* ---------- Modal receta ---------- */
@@ -415,7 +415,7 @@
     width: 1.4rem;
     height: 1.4rem;
     border-radius: 0.4rem;
-    background-color: rgba(99, 102, 241, 0.15);
+    background-color: rgba(255, 138, 91, 0.15);
     color: var(--primary);
     font-size: 0.7rem;
     font-weight: 700;
@@ -476,7 +476,7 @@
 }
 
 .disponible.elegido {
-    background-color: rgba(99, 102, 241, 0.12);
+    background-color: rgba(255, 138, 91, 0.12);
     border-color: var(--primary);
 }
 

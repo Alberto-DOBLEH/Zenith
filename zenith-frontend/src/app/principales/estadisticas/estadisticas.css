@@ -97,7 +97,7 @@
 }
 
 .racha-actual {
-    color: #F59E0B;
+    color: #FBBF24;
 }
 
 .racha-maxima {
@@ -145,11 +145,11 @@
 }
 
 .celda.nivel-2 {
-    background-color: #10B981;
+    background-color: #34D399;
 }
 
 .celda.nivel-1 {
-    background-color: rgba(16, 185, 129, 0.4);
+    background-color: rgba(52, 211, 153, 0.4);
 }
 
 .celda.nivel-0 {
