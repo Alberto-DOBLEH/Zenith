@@ -4,7 +4,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     padding: 2rem 1rem;
     box-sizing: border-box;
@@ -43,23 +43,22 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 20rem;
+    width: min(20rem, 100%);
     margin-top: 2rem;
-    padding: auto;
 }
 
 .tabs-auth button {
     background-color: transparent;
-    width: 10rem;
+    flex: 1;
+    min-width: 0;
     height: 2.3rem;
     border-radius: 0.8rem;
     margin: 0.3rem;
-    padding: 0.3rem 0.6rem 0.3rem 0.3rem;
-    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
     border: none;
     outline: none;
     color: var(--muted-foreground);
-    font-size: 0.8rem;
 }
 
 .tabs-auth .activo {
@@ -85,9 +84,9 @@ Seccion de login
 }
 
 .form-login .inputs-texto {
-    margin: 0.5rem 0rem 0.5rem 0rem;
+    margin: 0.5rem 0;
     padding: 0.5rem;
-    width: 18rem;
+    width: min(18rem, 100%);
 }
 
 .form-login a {
@@ -107,9 +106,8 @@ Seccion de login
 }
 
 .form-login .boton-principal {
-    margin: 1rem 0rem 0rem 0rem;
-    padding: 0.5rem;
-    width: 19rem;
+    margin: 1rem 0 0;
+    width: min(19rem, 100%);
 }
 
 /*
@@ -129,15 +127,14 @@ Seccion de registro
 }
 
 .form-registro .inputs-texto {
-    margin: 0.5rem 0rem 0.5rem 0rem;
+    margin: 0.5rem 0;
     padding: 0.5rem;
-    width: 18rem;
+    width: min(18rem, 100%);
 }
 
 .form-registro .boton-principal {
-    margin: 1rem 0rem 0rem 0rem;
-    padding: 0.5rem;
-    width: 19rem;
+    margin: 1rem 0 0;
+    width: min(19rem, 100%);
 }
 
 .form-registro p {
@@ -151,32 +148,10 @@ Mensajes y errores
 -------------------------------
 */
 
-.mensaje-error {
-    background-color: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #FCA5A5;
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    margin: 0.8rem 1rem 0 1rem;
-    width: 18rem;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.mensaje-exito {
-    background-color: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #6EE7B7;
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.8rem;
-    margin: 0.8rem 1rem 0 1rem;
-    width: 18rem;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.auth-card > .mensaje-error,
+.auth-card > .mensaje-exito {
+    margin: 0.8rem 1rem 0;
+    width: min(18rem, 100%);
 }
 
 .texto-error {

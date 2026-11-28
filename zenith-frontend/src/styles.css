@@ -17,6 +17,10 @@
     --accent-foreground: #A5B4FC;
     --destructive: #EF4444;
     --destructive-foreground: #ffffff;
+    --exito: #10B981;
+    --error: #EF4444;
+    --advertencia: #F59E0B;
+    --info: #06B6D4;
     --border: rgba(255, 255, 255, 0.06);
     --input: transparent;
     --input-background: #1A1B2E;
