@@ -61,31 +61,38 @@ body {
     outline-offset: 2px;
 }
 
+.boton-principal,
+.boton-secundario,
+.boton-peligro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
 .boton-principal {
     background-color: var(--primary);
     color: #fff;
     border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
 }
 
 .boton-secundario {
     background-color: var(--muted);
     color: var(--foreground);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
 }
 
 .boton-peligro {
     background-color: var(--destructive);
     color: #fff;
     border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease;
 }
 
 .boton-principal:hover,
@@ -244,6 +251,72 @@ select.inputs-texto {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+
+/* Estructura compartida de cabeceras y estados. */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.encabezado h1,
+.titulo-pantalla {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--foreground);
+    margin: 0 0 0.25rem 0;
+}
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.seccion-titulo h2 {
+    color: var(--foreground);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.estado-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 2.5rem 1rem;
+    text-align: center;
+}
+
+.estado-vacio i {
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+.estado-vacio p {
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.vacio {
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+.subtitulo-modal {
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+    margin: 0.15rem 0 0 0;
 }
 
 /* Acción principal compartida por todas las pantallas. */
