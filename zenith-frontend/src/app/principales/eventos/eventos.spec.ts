@@ -105,6 +105,20 @@ describe('Eventos (Calendario + Actividades)', () => {
     expect(texto).toContain('Entregar tarea de cálculo');
   });
 
+  it('renderiza los modales de crear evento y crear actividad', () => {
+    component.abrirCrear();
+    fixture.detectChanges();
+    const raiz = fixture.nativeElement as HTMLElement;
+    expect(raiz.textContent).toContain('Nuevo evento');
+    expect(raiz.querySelector('.overlay form')).toBeTruthy();
+
+    component.cerrarForm();
+    component.abrirCrearActividad();
+    fixture.detectChanges();
+    expect(raiz.textContent).toContain('Nueva actividad');
+    expect(raiz.querySelector('.overlay form')).toBeTruthy();
+  });
+
   it('abrirCrearActividad abre el modal con la fecha de hoy', () => {
     component.abrirCrearActividad();
     expect(component.modalActividadAbierto()).toBe(true);
