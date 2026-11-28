@@ -16,9 +16,16 @@
 .contenido-principal {
     flex: 1;
     min-width: 0;
-    padding: 1.5rem;
+    padding: 1.5rem clamp(1rem, 3vw, 2rem);
     overflow-y: auto;
     overflow-x: hidden;
+}
+
+/* Cada pantalla trae un único elemento raíz: lo centramos para que el
+   contenido no se estire sin límite en pantallas anchas. */
+.contenido-principal > * {
+    max-width: var(--ancho-contenido);
+    margin-inline: auto;
 }
 
 @media (max-width: 768px) {

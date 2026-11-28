@@ -55,14 +55,6 @@
     color: var(--primary-foreground);
 }
 
-.boton-crear {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.1rem;
-    text-decoration: none;
-}
-
 .estado-inicial {
     color: var(--muted-foreground);
     padding: 3rem;

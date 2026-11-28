@@ -67,14 +67,6 @@
     margin: 0;
 }
 
-.boton-crear {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.1rem;
-    text-decoration: none;
-}
-
 .filtros {
     display: flex;
     flex-wrap: wrap;
