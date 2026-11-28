@@ -26,58 +26,6 @@
     font-size: 0.9rem;
 }
 
-.stats-generales {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-}
-
-.stat {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-}
-
-.stat-icono {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 0.8rem;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-}
-
-.stat-icono.saldo {
-    background-color: rgba(99, 102, 241, 0.15);
-    color: var(--primary);
-}
-
-.stat-icono.ingresos {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
-}
-
-.stat-icono.gastos {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #EF4444;
-}
-
-.stat-valor {
-    color: var(--foreground);
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0;
-}
-
-.stat-etiqueta {
-    color: var(--muted-foreground);
-    font-size: 0.8rem;
-    margin: 0;
-}
-
 .rejilla {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -519,7 +467,7 @@
 }
 
 .modal-historial {
-    width: min(560px, 95vw);
+    width: min(var(--modal-md), 95vw);
 }
 
 .resumen-historial {

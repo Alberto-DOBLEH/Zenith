@@ -267,7 +267,7 @@
 /* ---------- Detalle del split ---------- */
 
 .modal-detalle {
-    width: min(34rem, calc(100vw - 2rem));
+    width: min(var(--modal-md), calc(100vw - 2rem));
 }
 
 .sesiones {
@@ -368,7 +368,7 @@
 /* ---------- Modal receta ---------- */
 
 .modal-receta {
-    width: min(40rem, calc(100vw - 2rem));
+    width: min(var(--modal-lg), calc(100vw - 2rem));
 }
 
 .receta-etiqueta {

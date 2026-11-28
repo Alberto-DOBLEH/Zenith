@@ -1,5 +1,5 @@
 .modal-timer {
-    max-width: 34rem;
+    max-width: var(--modal-md);
 }
 
 .timer-body {

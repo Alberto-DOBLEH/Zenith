@@ -550,7 +550,7 @@ textarea.inputs-texto {
 
 /* Modal día */
 .modal-dia {
-    width: min(980px, 95vw);
+    width: min(var(--modal-xl), 95vw);
     max-height: 90vh;
 }
 
