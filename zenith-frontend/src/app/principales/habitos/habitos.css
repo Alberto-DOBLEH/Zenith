@@ -10,12 +10,6 @@
     justify-content: space-between;
 }
 
-.encabezado h1 {
-    color: var(--foreground);
-    font-size: 1.6rem;
-    margin: 0 0 0.25rem 0;
-}
-
 .contador-total {
     color: var(--muted-foreground);
     font-size: 0.9rem;
@@ -53,12 +47,6 @@
 .pestanas .pestana.activa {
     background: var(--primary);
     color: var(--primary-foreground);
-}
-
-.estado-inicial {
-    color: var(--muted-foreground);
-    padding: 3rem;
-    text-align: center;
 }
 
 .lista-cargando {

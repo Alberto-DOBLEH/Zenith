@@ -12,12 +12,6 @@
     flex-wrap: wrap;
 }
 
-.encabezado h1 {
-    color: var(--foreground);
-    font-size: 1.6rem;
-    margin: 0 0 0.25rem 0;
-}
-
 .subtitulo {
     color: var(--muted-foreground);
     font-size: 0.9rem;
@@ -563,4 +557,27 @@
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
+}
+
+@media (max-width: 640px) {
+    .series {
+        padding-left: 0;
+    }
+
+    .serie,
+    .serie-nueva {
+        flex-wrap: wrap;
+    }
+
+    .serie-vacia {
+        margin-left: 0;
+    }
+
+    .input-serie {
+        width: 4rem;
+    }
+
+    .select-serie {
+        width: 3.2rem;
+    }
 }

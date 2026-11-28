@@ -288,11 +288,6 @@ select.inputs-texto {
     font-size: 0.95rem;
 }
 
-.texto-error {
-    color: #FCA5A5;
-    font-size: 0.75rem;
-}
-
 .girando {
     display: inline-block;
     animation: girar 1s linear infinite;
@@ -305,11 +300,6 @@ select.inputs-texto {
     to {
         transform: rotate(360deg);
     }
-}
-
-.texto-exito {
-    color: #6EE7B7;
-    font-size: 0.75rem;
 }
 
 .mensaje-error {

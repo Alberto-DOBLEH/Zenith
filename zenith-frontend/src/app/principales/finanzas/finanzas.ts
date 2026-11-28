@@ -628,7 +628,6 @@ export class Finanzas implements OnInit, OnDestroy {
       fecha: v.fecha!,
       id_metodo_pago: Number(v.id_metodo_pago)
     };
-    console.log('payload prestamo', payload);
     this.suscripciones.push(
       this.finanzasService.crearPrestamo(payload).subscribe({
         next: (resp) => {
@@ -641,7 +640,6 @@ export class Finanzas implements OnInit, OnDestroy {
           this.recargarMetodos();
         },
         error: (error: any) => {
-          console.error('error prestamo', error);
           this.guardando.set(false);
           const msg = error?.error?.message || error?.message || this.authService.manejarError(error);
           this.mensajeForm.set(msg);
