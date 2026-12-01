@@ -47,6 +47,15 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-12-01 (2) — Ajustes responsive y objetivos táctiles en móvil
+- **Auditoría** con Chrome headless/CDP a **360 y 320 px** en `/dashboard`, `/habitos`, `/calendario`, `/ideas`, `/finanzas`, `/entrenamiento`, `/rutinas` y `/perfil`: sin overflow horizontal; se detectaron controles por debajo de 44 px (botones de 37 px, tabs/chips de 30–35 px, selects/inputs de 33–35 px, iconos de 28×23 px) y modales con `95vw` que podían exceder el área útil del overlay.
+- **Base global móvil** (`styles.css`, ≤768 px): `button` y botones principales a `min-height: 2.75rem`; iconos/cerrar/salir a 44×44; `input/select/textarea` a 44 px y fuente 1rem (evita zoom en iOS); overlay con padding 0.75rem; modales a `calc(100dvh - 1.5rem)`; `.modal-pie` con `flex-wrap` y botones `flex: 1 1 8rem`.
+- **Dashboard**: stats en 2 columnas (la racha ocupa la fila completa), tarjetas compactas y `.stat-valor` con salto de línea para montos largos; `Ver todo` con área táctil de 44 px.
+- **Calendario**: acciones del encabezado a ancho completo en ≤480 px; tarjeta mensual con menos relleno y `gap: 1px` para que las celdas lleguen a **44×54 px** en 360 px (38×54 en 320); modales a `min(..., 100%)`; muestras de color 44×44.
+- **Finanzas**: pestañas a ancho igual, filtros con menos padding, modal de historial a `min(..., 100%)`.
+- **Sidebar y layout**: cierre/salida a 44 px, `padding-bottom` con `env(safe-area-inset-bottom)` y botón flotante móvil a 44 px.
+- **Verificado**: `ng test` **83/83**, `ng build` OK, y CDP sin controles <40 px ni overflow (solo celdas de 38 px en 320, inevitable en 7 columnas). Modal de evento/hábito: 296 px de ancho en 320 px, botones de 44+ px. Commit `f2a3d2c`.
+
 ### 2026-12-01 — Sidebar colapsable, usuario al pie y header eliminado
 - **Header fuera**: se eliminó el componente `compartidos/header/` completo (TS/HTML/CSS/spec) y `LayoutPrincipal` ya no lo importa. El contenido arranca desde arriba; en móvil el menú se abre con un **botón flotante** (`.boton-menu-movil`, solo ≤768 px) porque el header era el único disparador.
 - **Sidebar colapsable**: `UiService` conserva `sidebarColapsada` en `localStorage` (`zenith_sidebar_colapsada`) y expone `alternarSidebarColapsada()`. En escritorio el sidebar pasa de **244 px a 78 px**; se ocultan logo, título y etiquetas, quedan los iconos con `title`/`aria-label` y el activo conserva su barra coral. El botón de colapso está en la cabecera del sidebar (chevron); en móvil se oculta.
