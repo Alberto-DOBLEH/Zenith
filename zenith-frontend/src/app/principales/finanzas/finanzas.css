@@ -461,7 +461,7 @@
 }
 
 .modal-historial {
-    width: min(var(--modal-md), 95vw);
+    width: min(var(--modal-md), 100%);
 }
 
 .resumen-historial {
@@ -511,4 +511,20 @@
 .abono-monto {
     color: var(--foreground);
     font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .pestanas {
+        gap: 0.25rem;
+    }
+
+    .pestana {
+        flex: 1;
+        padding-inline: 0.5rem;
+    }
+
+    .filtros {
+        gap: 0.5rem;
+        padding: 0.6rem;
+    }
 }

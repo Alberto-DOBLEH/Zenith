@@ -310,6 +310,34 @@ textarea.inputs-texto {
     .campo-fila {
         grid-template-columns: 1fr;
     }
+
+    .acciones-encabezado {
+        width: 100%;
+    }
+
+    .acciones-encabezado .boton-crear {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 0.6rem;
+        font-size: 0.82rem;
+    }
+
+    .calendario-mensual {
+        padding: 0.85rem 0.6rem;
+    }
+
+    .grid-mes {
+        gap: 0.15rem;
+    }
+
+    .celda-mes {
+        min-height: 3.4rem;
+        padding: 0.3rem 0.25rem;
+    }
+
+    .numero-dia {
+        font-size: 0.82rem;
+    }
 }
 
 /* Encabezado con dos botones (evento + actividad) */
@@ -537,7 +565,7 @@ textarea.inputs-texto {
 
 /* Modal día */
 .modal-dia {
-    width: min(var(--modal-xl), 95vw);
+    width: min(var(--modal-xl), 100%);
     max-height: 90vh;
 }
 
@@ -614,5 +642,33 @@ textarea.inputs-texto {
 
     .seccion-panel {
         flex: 1 1 18rem;
+    }
+}
+
+/* El calendario mensual necesita más ancho útil en móvil: menos relleno y
+   separación, para acercar cada día a un objetivo táctil de ~44 px. */
+@media (max-width: 480px) {
+    .eventos .calendario-mensual {
+        padding: 0.85rem 0.45rem;
+    }
+
+    .eventos .grid-mes {
+        gap: 1px;
+    }
+
+    .eventos .celda-mes {
+        min-height: 3.4rem;
+        padding: 0.3rem 0.2rem;
+    }
+
+    .eventos .numero-dia {
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .eventos .muestra-color {
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }
