@@ -47,6 +47,13 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-12-01 (4) — Acceso de demostración sin backend
+- **Login**: botón temporal "Entrar en modo demostración" debajo del formulario (con nota "Datos de ejemplo. Los cambios no se guardan.") que llama a `AuthService.iniciarDemo()` y navega a `/dashboard` sin pedir credenciales.
+- **Sesión demo**: `core/demo/demo-data.ts` guarda `zenith_demo=1` y `zenith_token=demo-local`; `AuthService` reconoce el modo, carga `DEMO_USUARIO` y evita `GET /usuario/perfil`. `cerrarSesion()` limpia el flag. El sidebar muestra un badge `demo` y el correo `demo@zenith.app`.
+- **Datos mock**: `core/interceptores/demo.interceptor.ts` (registrado antes del token en `app.config.ts`) responde con `HttpResponse` + `delay(140)` cuando el flag está activo. Cubre perfil, dashboard, hábitos/tipos, estadísticas/mapa, bitácora, eventos, actividades, notas, finanzas (métodos, categorías, movimientos, préstamos/abonos), gimnasio (hoy, historial, detalle, splits, ejercicios) y avatares; las mutaciones devuelven mensajes simulados. Sin backend, todas las rutas cargan con datos de ejemplo y sin banners de error.
+- **Quitar el modo**: eliminar el bloque `.acceso-demo` del login, el método `entrarComoDemo`/`iniciarDemo`, `core/demo/`, `demo.interceptor.ts` y su entrada en `app.config.ts`.
+- **Verificado** con Chrome/CDP: el botón inicia sesión, `/dashboard` muestra racha 6, 78 %, $13,750.50 de saldo, $11,300 de entradas y $500 de gastos; las 8 rutas principales cargan sin errores. `ng test` **84/84** (nuevo spec de `AuthService` demo) y `ng build` OK. Commit `6e3da52`.
+
 ### 2026-12-01 (3) — Stats del dashboard compactas en móvil
 - Las 5 tarjetas iniciales (racha, cumplimiento, saldo, entradas, gastos) pasan en ≤480 px a **mini-indicadores solo icono + número**, distribuidas en **3 arriba y 2 abajo** con una cuadrícula de 6 columnas (las dos últimas ocupan media fila).
 - Las etiquetas se ocultan visualmente con la técnica `sr-only` (1×1 px + `clip`), así siguen disponibles para lectores de pantalla.
