@@ -47,6 +47,12 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-12-01 (3) — Stats del dashboard compactas en móvil
+- Las 5 tarjetas iniciales (racha, cumplimiento, saldo, entradas, gastos) pasan en ≤480 px a **mini-indicadores solo icono + número**, distribuidas en **3 arriba y 2 abajo** con una cuadrícula de 6 columnas (las dos últimas ocupan media fila).
+- Las etiquetas se ocultan visualmente con la técnica `sr-only` (1×1 px + `clip`), así siguen disponibles para lectores de pantalla.
+- `.stat-valor` usa `clamp(0.82rem, 3.9vw, 1rem)` para que montos como `$12,345.67` entren sin truncarse en 320 px; el contenedor baja a ~157 px de alto y cada tarjeta a ~74 px.
+- Verificado con CDP a 320/360 px sin overflow ni truncamiento, `ng test` **83/83** y `ng build` OK. Commit `6bbad2c`.
+
 ### 2026-12-01 (2) — Ajustes responsive y objetivos táctiles en móvil
 - **Auditoría** con Chrome headless/CDP a **360 y 320 px** en `/dashboard`, `/habitos`, `/calendario`, `/ideas`, `/finanzas`, `/entrenamiento`, `/rutinas` y `/perfil`: sin overflow horizontal; se detectaron controles por debajo de 44 px (botones de 37 px, tabs/chips de 30–35 px, selects/inputs de 33–35 px, iconos de 28×23 px) y modales con `95vw` que podían exceder el área útil del overlay.
 - **Base global móvil** (`styles.css`, ≤768 px): `button` y botones principales a `min-height: 2.75rem`; iconos/cerrar/salir a 44×44; `input/select/textarea` a 44 px y fuente 1rem (evita zoom en iOS); overlay con padding 0.75rem; modales a `calc(100dvh - 1.5rem)`; `.modal-pie` con `flex-wrap` y botones `flex: 1 1 8rem`.
