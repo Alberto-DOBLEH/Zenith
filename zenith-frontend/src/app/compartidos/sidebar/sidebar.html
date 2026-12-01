@@ -53,7 +53,12 @@
         <a class="usuario-enlace" routerLink="/perfil" (click)="cerrar()" aria-label="Mi perfil" title="Mi perfil">
             <img class="avatar-sidebar" [src]="fotoPerfil()" alt="">
             <span class="usuario-datos">
-                <span class="usuario-nombre">{{ nombreUsuario() }}</span>
+                <span class="usuario-nombre">
+                    {{ nombreUsuario() }}
+                    @if (modoDemo) {
+                        <span class="badge-demo">demo</span>
+                    }
+                </span>
                 <span class="usuario-correo">{{ correoUsuario() }}</span>
             </span>
         </a>

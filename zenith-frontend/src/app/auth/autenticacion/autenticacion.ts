@@ -83,6 +83,12 @@ export class Autenticacion {
     });
   }
 
+  entrarComoDemo() {
+    this.mensajeError.set('');
+    this.authService.iniciarDemo();
+    this.router.navigate(['/dashboard']);
+  }
+
   registrar() {
     if (this.formRegistro.invalid) {
       this.formRegistro.markAllAsTouched();

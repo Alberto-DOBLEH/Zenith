@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/servicios/auth.service';
+import { esModoDemo } from '../../core/demo/demo-data';
 import { UiService } from '../../core/servicios/ui.service';
 
 @Component({
@@ -15,6 +16,7 @@ export class Sidebar {
 
   readonly abierta = this.uiService.sidebarAbierta;
   readonly colapsada = this.uiService.sidebarColapsada;
+  readonly modoDemo = esModoDemo();
 
   cerrar() {
     this.uiService.sidebarAbierta.set(false);

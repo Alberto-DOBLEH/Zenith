@@ -110,6 +110,48 @@ Seccion de login
     width: min(19rem, 100%);
 }
 
+.acceso-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: min(19rem, 100%);
+    margin: 0 1rem 1.5rem;
+}
+
+.separador-demo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    color: var(--muted-foreground);
+    font-size: 0.72rem;
+}
+
+.separador-demo::before,
+.separador-demo::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background-color: var(--border);
+}
+
+.boton-demo {
+    width: 100%;
+    border-style: dashed;
+}
+
+.boton-demo i {
+    color: var(--primary);
+}
+
+.nota-demo {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 0.72rem;
+    text-align: center;
+}
+
 /*
 -------------------------------
 Seccion de registro

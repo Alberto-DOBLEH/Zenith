@@ -1,8 +1,15 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, tap, throwError } from 'rxjs';
+import { catchError, of, tap, throwError } from 'rxjs';
 import { ApiService } from './api.service';
 import { CacheService } from './cache.service';
+import {
+    DEMO_USUARIO,
+    TOKEN_DEMO,
+    activarModoDemo,
+    desactivarModoDemo,
+    esModoDemo
+} from '../demo/demo-data';
 
 export interface Usuario {
     id_usuario: number;
@@ -44,6 +51,11 @@ export class AuthService {
     readonly token = signal<string | null>(localStorage.getItem('zenith_token'));
 
     constructor() {
+        if (esModoDemo()) {
+            if (!this.token()) this.token.set(TOKEN_DEMO);
+            this.usuario.set(DEMO_USUARIO);
+            return;
+        }
         if (this.token()) {
             this.cargarPerfil().subscribe();
         }
@@ -57,10 +69,18 @@ export class AuthService {
         return this.api.post<LoginResponse>('/auth/login', { login, contraseña }).pipe(
             tap((respuesta) => {
                 this.cache.limpiar();
+                desactivarModoDemo();
                 localStorage.setItem('zenith_token', respuesta.token);
                 this.token.set(respuesta.token);
             })
         );
+    }
+
+    iniciarDemo() {
+        this.cache.limpiar();
+        activarModoDemo();
+        this.token.set(TOKEN_DEMO);
+        this.usuario.set(DEMO_USUARIO);
     }
 
     registrar(datos: RegistroPayload) {
@@ -72,6 +92,10 @@ export class AuthService {
     }
 
     cargarPerfil() {
+        if (esModoDemo()) {
+            this.usuario.set(DEMO_USUARIO);
+            return of(DEMO_USUARIO);
+        }
         return this.api.get<Usuario>('/usuario/perfil').pipe(
             tap((usuario) => this.usuario.set(usuario)),
             catchError((error) => {
@@ -85,6 +109,7 @@ export class AuthService {
 
     cerrarSesion() {
         this.cache.limpiar();
+        desactivarModoDemo();
         localStorage.removeItem('zenith_token');
         this.token.set(null);
         this.usuario.set(null);

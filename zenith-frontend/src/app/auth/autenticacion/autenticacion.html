@@ -36,6 +36,14 @@
                     {{ cargando() ? 'Iniciando...' : 'Iniciar Sesión' }}
                 </button>
             </form>
+
+            <div class="acceso-demo">
+                <span class="separador-demo"><span>o</span></span>
+                <button class="boton-secundario boton-demo" type="button" (click)="entrarComoDemo()">
+                    <i class="bi bi-stars"></i> Entrar en modo demostración
+                </button>
+                <p class="nota-demo">Datos de ejemplo. Los cambios no se guardan.</p>
+            </div>
             }
             @else {
             <form [formGroup]="formRegistro" (ngSubmit)="registrar()" class="form-registro" novalidate>
