@@ -47,6 +47,14 @@ El plan completo de implementación del frontend (arquitectura, sistema de dise�
 
 Las entradas más recientes van al inicio. Al finalizar trabajo nuevo, agregar una entrada con la fecha del día y los cambios hechos.
 
+### 2026-12-01 — Sidebar colapsable, usuario al pie y header eliminado
+- **Header fuera**: se eliminó el componente `compartidos/header/` completo (TS/HTML/CSS/spec) y `LayoutPrincipal` ya no lo importa. El contenido arranca desde arriba; en móvil el menú se abre con un **botón flotante** (`.boton-menu-movil`, solo ≤768 px) porque el header era el único disparador.
+- **Sidebar colapsable**: `UiService` conserva `sidebarColapsada` en `localStorage` (`zenith_sidebar_colapsada`) y expone `alternarSidebarColapsada()`. En escritorio el sidebar pasa de **244 px a 78 px**; se ocultan logo, título y etiquetas, quedan los iconos con `title`/`aria-label` y el activo conserva su barra coral. El botón de colapso está en la cabecera del sidebar (chevron); en móvil se oculta.
+- **Usuario al pie**: se movió el acceso al perfil desde el header a `.sidebar-usuario`, con avatar, nombre, correo, enlace a `/perfil` y botón de **Cerrar sesión** (`AuthService.cerrarSesion()`). En modo colapsado queda el avatar centrado y el botón de salida debajo.
+- **Móvil**: sidebar a `100dvh` (ya sin `--header-height`), ancho `min(84vw, 300px)`, cortina desde arriba y cierre con X; el estado colapsado no afecta al overlay móvil.
+- **Specs**: se borró `header.spec.ts`; `sidebar.spec.ts` ahora cubre crear, colapsar/expandir y datos del usuario; `layout-principal.spec.ts` cubre abrir/cerrar el menú móvil. Requieren `provideHttpClient()` + `provideHttpClientTesting()` porque `Sidebar` inyecta `AuthService`.
+- **Verificado**: `ng test` **83/83** (14 archivos), `ng build` OK, y CDP headless: header ausente, sidebar 244→78 px con etiquetas ocultas, usuario pegado al fondo (bottom = viewport), y en 360 px el botón flotante abre/cierra el sidebar. Commit `76149a9`.
+
 ### 2026-11-28 (2) — Rediseño visual de Zenith (identidad "amanecer")
 - **Dirección**: se dejó el azul índigo anterior por una identidad propia: fondo noche azulado (`#0B0F1A`), superficie `#121826`, un único acento cálido coral/amanecer (`#FF8A5B` → `#FF6B3D`) para acciones/progreso y menta (`#5EEAD4`) como secundario. Ámbar/rosa/violeta quedan como datos, no como tema.
 - **Tipografía**: `Sora` para títulos y números (tabulares), `Plus Jakarta Sans` para UI; ambas cargadas desde Google Fonts en `index.html`.

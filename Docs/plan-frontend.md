@@ -18,7 +18,7 @@ Plan completo del frontend (Angular 21 standalone) basado en `Docs/pantallas-pen
 - ✅ Login/registro funcionales (`Autenticacion` con ReactiveForms y validaciones iguales al backend).
 - ✅ Backend con `cors()`.
 - ✅ Dashboard saluda con nombre real (perfil cargado tras el login y en el dashboard si la signal está vacía).
-- ✅ Layout principal (Header + Sidebar + rutas hijas lazy bajo el guard).
+- ✅ Layout principal (Sidebar + rutas hijas lazy bajo el guard; sin header).
 - ✅ Dashboard con datos reales (stats, hábitos por tipo, eventos próximos, estado vacío).
 - ✅ Módulo Hábitos (CRUD + modales crear/editar/detalles/eliminar).
 - ✅ **Sección 2 completa**: Pomodoro (temporizador + ciclos; la página `/pomodoro` e historial se retiraron y ahora es el **modal-timer** `compartidos/modal-timer`), Eventos (calendario semanal + lista + modales), Notas (nota del día + historial).
@@ -30,18 +30,21 @@ Plan completo del frontend (Angular 21 standalone) basado en `Docs/pantallas-pen
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--background` | `#0B0C1A` | Fondo de pantallas |
-| `--card` / `--popover` | `#131425` | Tarjetas, contenedores, modales |
-| `--muted` / `--input-background` | `#1A1B2E` | Paneles interiores, campos, tabs |
-| `--primary` | `#6366F1` | Botones, resaltado, checkbox activo, enlaces |
-| `--border` | `rgba(255,255,255,0.06)` | Bordes de tarjetas |
-| `--foreground` | `#E8E9F3` | Títulos y texto principal |
-| `--muted-foreground` | `#717182` | Etiquetas, descripciones, fechas |
-| `--sidebar` | `#0F1020` | Sidebar |
+| `--background` | `#0B0F1A` | Fondo de pantallas |
+| `--card` / `--popover` | `#121826` / `#171E2E` | Tarjetas, contenedores, modales |
+| `--muted` / `--input-background` | `#182031` / `#0E1422` | Paneles interiores, campos, tabs |
+| `--primary` | `#FF8A5B` | Botones, resaltado, checkbox activo, enlaces |
+| `--accent` | `#5EEAD4` | Progreso y datos secundarios |
+| `--border` | `rgba(148,163,184,0.14)` | Bordes de tarjetas |
+| `--foreground` | `#F2F5FB` | Títulos y texto principal |
+| `--muted-foreground` | `#8D98AC` | Etiquetas, descripciones, fechas |
+| `--sidebar` | `#0D1321` | Sidebar |
+
+Tipografía: **Sora** para títulos/números y **Plus Jakarta Sans** para UI. Radios, anchos de modal (`--modal-sm/md/lg/xl`) y estado (`--exito/error/advertencia/info`) viven como tokens en `styles.css`.
 
 Elementos reutilizados del login: `.boton-principal`, `.inputs-texto`, estilo `auth-card` (radius 1rem, borde sutil). Agregados: `.boton-secundario` (bg `--muted`), `.boton-peligro` (bg `--destructive`), `.boton-icono`, `.tarjeta`, `.overlay`/`.modal` (estilo común de modales).
 
-Colores de estado: verde `#10B981` = completado, rojo `#EF4444` = recaída/error, ámbar `#F59E0B` = parcial/pendiente, índigo = info. Borde derecho de hábitos: bueno → verde, malo → rojo.
+Colores de estado: verde `#34D399` = completado, rojo `#FB7185` = recaída/error, ámbar `#FBBF24` = parcial/pendiente, azul `#7DD3FC` = info. Borde derecho de hábitos: bueno → verde, malo → rojo.
 
 **Nota**: agregar assets de avatares en `zenith-frontend/public/assets/avatares/av-N.png` (rutas placeholder hoy).
 
@@ -52,12 +55,13 @@ Colores de estado: verde `#10B981` = completado, rojo `#EF4444` = recaída/error
 ## 1.1 Arreglar el saludo del dashboard ✅
 Cargar `GET /api/usuario/perfil` tras el login (o en el constructor del dashboard) para que la signal `usuario` no sea `null` y el nombre se muestre.
 
-## 1.2 Layout principal (Header + Sidebar) ✅
-- Componente `layout-principal` con `<app-header>` + `<app-sidebar>` + `<router-outlet>`.
-- Rutas hijas lazy bajo el guard: `''→dashboard`, `habitos`, `notas`, `eventos`, `pomodoro`, `perfil`.
-- **Header**: logo mini + nombre a la izquierda; botón perfil (avatar/foto circular) a la derecha. En móvil: botón hamburguesa.
-- **Sidebar**: logo + "Zenith" arriba; 5 enlaces (Principal, Hábitos, Notas, Eventos, Pomodoro) con icono `bi`, fondo `--sidebar-accent` + borde izquierdo primario en el activo. Móvil: overlay deslizante.
-- Estructura `.app-shell`: header ancho completo arriba (sobre el sidebar) + `.cuerpo` con sidebar fija izquierda (~230px, bg `--sidebar`) y contenido con padding. En móvil el sidebar se oculta y sale como overlay bajo el header.
+## 1.2 Layout principal (Sidebar, sin header) ✅
+- Componente `layout-principal` con `<app-sidebar>` + `<router-outlet>`; el header se eliminó por completo (componente `compartidos/header/` borrado).
+- Rutas hijas lazy bajo el guard: `''→dashboard`, `habitos`, `calendario`, `ideas`, `finanzas`, `entrenamiento`, `perfil`.
+- **Sidebar** (244 px): logo + "Zenith" arriba, 6 enlaces con icono `bi`, barra coral en el activo y **botón de colapso** que lo reduce a 78 px mostrando solo iconos (`title`/`aria-label`). El estado se persiste en `localStorage` (`zenith_sidebar_colapsada`).
+- **Usuario al pie**: avatar, nombre, correo, enlace a `/perfil` y botón de cerrar sesión; en modo colapsado queda el avatar centrado.
+- **Móvil**: el sidebar es un overlay a `100dvh` que se abre con un botón flotante (`.boton-menu-movil`) y se cierra con X o tocando la cortina; el colapso no aplica en móvil.
+- Estructura `.app-shell`: `.cuerpo` con sidebar fija izquierda y contenido con `max-width` centrado.
 - `withPreloading(PreloadAllModules)` para navegación instantánea.
 
 ## 1.3 Dashboard con datos reales ✅
