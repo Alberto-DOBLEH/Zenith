@@ -2,39 +2,63 @@
     <div class="cortina" (click)="cerrar()"></div>
 }
 
-<aside class="sidebar" [class.abierta]="abierta()">
+<aside class="sidebar" [class.abierta]="abierta()" [class.colapsada]="colapsada()">
     <div class="sidebar-cabecera">
-        <img class="logo" src="zenith_icon_app.png" alt="Zenith">
+        <img class="logo" src="zenith_icon_app_mini.png" alt="Zenith">
         <span class="titulo">Zenith</span>
-        <button class="boton-cerrar-movil" (click)="cerrar()" aria-label="Cerrar menú">
+        <button class="boton-colapsar" type="button" (click)="alternarColapsada()"
+            [attr.aria-label]="colapsada() ? 'Expandir menú' : 'Colapsar menú'"
+            [attr.aria-expanded]="!colapsada()">
+            <i class="bi" [class.bi-chevron-left]="!colapsada()" [class.bi-chevron-right]="colapsada()"></i>
+        </button>
+        <button class="boton-cerrar-movil" type="button" (click)="cerrar()" aria-label="Cerrar menú">
             <i class="bi bi-x-lg"></i>
         </button>
     </div>
 
-    <nav class="navegacion">
-        <a routerLink="/dashboard" routerLinkActive="activo" (click)="cerrar()">
+    <nav class="navegacion" aria-label="Navegación principal">
+        <a routerLink="/dashboard" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Principal" title="Principal">
             <i class="bi bi-house"></i>
             <span>Principal</span>
         </a>
-        <a routerLink="/habitos" routerLinkActive="activo" (click)="cerrar()">
+        <a routerLink="/habitos" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Hábitos" title="Hábitos">
             <i class="bi bi-check2-circle"></i>
             <span>Hábitos</span>
         </a>
-        <a routerLink="/calendario" routerLinkActive="activo" (click)="cerrar()">
+        <a routerLink="/calendario" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Calendario" title="Calendario">
             <i class="bi bi-calendar3"></i>
             <span>Calendario</span>
         </a>
-        <a routerLink="/ideas" routerLinkActive="activo" (click)="cerrar()">
+        <a routerLink="/ideas" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Ideas" title="Ideas">
             <i class="bi bi-journal-text"></i>
             <span>Ideas</span>
         </a>
-        <a routerLink="/finanzas" routerLinkActive="activo" (click)="cerrar()">
+        <a routerLink="/finanzas" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Finanzas" title="Finanzas">
             <i class="bi bi-wallet2"></i>
             <span>Finanzas</span>
         </a>
-        <a routerLink="/entrenamiento" routerLinkActive="activo" (click)="cerrar()">
+        <a routerLink="/entrenamiento" routerLinkActive="activo" (click)="cerrar()"
+            aria-label="Entrenamiento" title="Entrenamiento">
             <i class="bi bi-fire"></i>
             <span>Entrenamiento</span>
         </a>
     </nav>
+
+    <div class="sidebar-usuario">
+        <a class="usuario-enlace" routerLink="/perfil" (click)="cerrar()" aria-label="Mi perfil" title="Mi perfil">
+            <img class="avatar-sidebar" [src]="fotoPerfil()" alt="">
+            <span class="usuario-datos">
+                <span class="usuario-nombre">{{ nombreUsuario() }}</span>
+                <span class="usuario-correo">{{ correoUsuario() }}</span>
+            </span>
+        </a>
+        <button class="boton-salir" type="button" (click)="salir()" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <i class="bi bi-box-arrow-right"></i>
+        </button>
+    </div>
 </aside>

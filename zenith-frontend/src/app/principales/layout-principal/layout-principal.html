@@ -1,7 +1,13 @@
 <div class="app-shell">
-    <app-header></app-header>
     <div class="cuerpo">
         <app-sidebar></app-sidebar>
+
+        <button class="boton-menu-movil" type="button" (click)="alternarSidebar()"
+            [attr.aria-expanded]="sidebarAbierta()"
+            [attr.aria-label]="sidebarAbierta() ? 'Cerrar menú' : 'Abrir menú'">
+            <i class="bi bi-list"></i>
+        </button>
+
         <main class="contenido-principal">
             <router-outlet></router-outlet>
         </main>

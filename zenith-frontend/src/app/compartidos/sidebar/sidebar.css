@@ -9,18 +9,21 @@
     flex-direction: column;
     z-index: 50;
     overflow-y: auto;
+    transition: width 0.25s ease;
 }
 
 .sidebar-cabecera {
-    display: none;
+    display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 1.2rem 1.25rem;
+    height: 4.25rem;
+    flex-shrink: 0;
+    padding: 0 1rem;
     border-bottom: 1px solid var(--sidebar-border);
 }
 
 .logo {
-    height: 2.2rem;
+    height: 2.1rem;
     width: auto;
 }
 
@@ -28,25 +31,44 @@
     color: var(--sidebar-foreground);
     font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
     font-weight: 600;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     flex: 1;
+}
+
+.boton-colapsar,
+.boton-cerrar-movil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-colapsar:hover,
+.boton-cerrar-movil:hover {
+    color: var(--foreground);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: var(--border);
 }
 
 .boton-cerrar-movil {
     display: none;
-    background: transparent;
-    border: none;
-    color: var(--muted-foreground);
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 0.2rem 0.4rem;
 }
 
 /* Línea de horizonte: la única decoración de la navegación. */
 .navegacion {
     display: flex;
+    flex: 1;
     flex-direction: column;
-    padding: 1.25rem 0.75rem;
+    padding: 1.1rem 0.75rem;
     gap: 0.25rem;
 }
 
@@ -95,16 +117,147 @@
     color: var(--sidebar-primary);
 }
 
+/* Usuario al pie: perfil y salida, sin volver al header. */
+.sidebar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.85rem 0.75rem;
+    border-top: 1px solid var(--sidebar-border);
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+.usuario-enlace {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    flex: 1;
+    padding: 0.3rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.usuario-enlace:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.avatar-sidebar {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 138, 91, 0.4);
+    background-color: var(--muted);
+    object-fit: cover;
+}
+
+.usuario-datos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.usuario-nombre {
+    color: var(--foreground);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.usuario-correo {
+    color: var(--muted-foreground);
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.boton-salir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.boton-salir:hover {
+    color: var(--error);
+    background-color: rgba(251, 113, 133, 0.12);
+}
+
 .cortina {
     display: none;
+}
+
+/* Escritorio: riel de iconos al colapsar. */
+@media (min-width: 769px) {
+    .sidebar.colapsada {
+        width: 78px;
+    }
+
+    .sidebar.colapsada .sidebar-cabecera {
+        justify-content: center;
+        padding: 0 0.5rem;
+    }
+
+    .sidebar.colapsada .logo,
+    .sidebar.colapsada .titulo {
+        display: none;
+    }
+
+    .sidebar.colapsada .navegacion {
+        padding-inline: 0.55rem;
+    }
+
+    .sidebar.colapsada .navegacion a {
+        justify-content: center;
+        padding: 0.8rem 0;
+        border-left-width: 0;
+    }
+
+    .sidebar.colapsada .navegacion a span {
+        display: none;
+    }
+
+    .sidebar.colapsada .navegacion a.activo {
+        box-shadow: inset 3px 0 0 var(--sidebar-primary), inset 0 0 0 1px rgba(255, 138, 91, 0.12);
+    }
+
+    .sidebar.colapsada .sidebar-usuario {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 0.55rem;
+    }
+
+    .sidebar.colapsada .usuario-datos {
+        display: none;
+    }
+
+    .sidebar.colapsada .usuario-enlace {
+        justify-content: center;
+        padding: 0.25rem;
+    }
 }
 
 @media (max-width: 768px) {
     .sidebar {
         position: fixed;
-        top: var(--header-height);
+        top: 0;
         left: 0;
-        height: calc(100dvh - var(--header-height));
+        width: min(84vw, 300px);
+        height: 100dvh;
         transform: translateX(-100%);
         transition: transform 0.3s ease;
         box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
@@ -114,22 +267,19 @@
         transform: translateX(0);
     }
 
-    .sidebar-cabecera {
+    .boton-colapsar {
+        display: none;
+    }
+
+    .boton-cerrar-movil {
         display: flex;
     }
 
     .cortina {
         display: block;
         position: fixed;
-        top: var(--header-height);
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
         background-color: rgba(4, 7, 14, 0.6);
         z-index: 45;
-    }
-
-    .boton-cerrar-movil {
-        display: block;
     }
 }
